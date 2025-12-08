@@ -1,0 +1,57 @@
+package com.fernando.recicla365.recicla365.model;
+
+import jakarta.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
+@Entity
+@Table(name = "categoria")
+public class Categoria {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, length = 100)
+    private String nome;
+
+    @Column(length = 255)
+    private String descricao;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "categoria_pai_id")
+    private Categoria categoriaPai;
+
+    @OneToMany(mappedBy = "categoriaPai")
+    private List<Categoria> subcategorias = new ArrayList<>();
+
+    public Categoria() {}
+
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+
+    public String getNome() { return nome; }
+    public void setNome(String nome) { this.nome = nome; }
+
+    public String getDescricao() { return descricao; }
+    public void setDescricao(String descricao) { this.descricao = descricao; }
+
+    public Categoria getCategoriaPai() { return categoriaPai; }
+    public void setCategoriaPai(Categoria categoriaPai) { this.categoriaPai = categoriaPai; }
+
+    public List<Categoria> getSubcategorias() { return subcategorias; }
+    public void setSubcategorias(List<Categoria> subcategorias) { this.subcategorias = subcategorias; }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Categoria categoria = (Categoria) o;
+        return id != null && Objects.equals(id, categoria.id);
+    }
+
+    @Override
+    public int hashCode() { return getClass().hashCode(); }
+}
